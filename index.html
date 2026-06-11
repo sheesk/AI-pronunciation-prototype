@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Midterm - AI Pronunciation App Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="exam-header">
+        <h1>COMSATS University Islamabad, Abbottabad Campus</h1>
+        <h2>Department of Computer Science | Mid Term Lab – Spring 2026</h2>
+        <div class="metadata-grid">
+            <div><strong>Subject:</strong> Human Computer Interaction</div>
+            <div><strong>Instructor:</strong> Mr. Ahsan Riaz</div>
+            <div><strong>Class:</strong> BCS 6C</div>
+            <div><strong>Date:</strong> 11 June 2026</div>
+            <div><strong>Student Name:</strong> Prototype Solution</div>
+            <div><strong>Marks Allotted:</strong> 20 Marks</div>
+        </div>
+    </div>
+
+    <div class="workspace">
+        
+        <div class="phone-container">
+            <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="status-bar">
+                    <span>12:21 PM</span>
+                    <span>5G 🔋 100%</span>
+                </div>
+
+                <div id="screen-login" class="screen active">
+                    <div class="logo-area">
+                        <div class="logo-icon">🗣️</div>
+                        <h2 class="brand-name">FluencyAI</h2>
+                        <p class="brand-tagline">Master Pronunciation Naturally</p>
+                    </div>
+                    
+                    <h3 class="title">Welcome back</h3>
+                    <p class="subtitle">Log in to safely resume your personalized language training track.</p>
+                    
+                    <div class="form-group">
+                        <span class="h-badge">Heuristic: Error Prevention</span>
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="input-field" placeholder="name@example.com">
+                        <div id="email-error" class="input-error-msg">Please enter a valid format (e.g., name@domain.com)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" class="input-field" placeholder="••••••••">
+                    </div>
+
+                    <button id="btn-login" class="btn" style="margin-top: auto;" disabled>
+                        Secure Log In →
+                    </button>
+                </div>
+
+                <div id="screen-onboarding" class="screen">
+                    <button id="back-to-login" class="back-nav">← Back to Login</button>
+                    
+                    <span class="h-badge">Heuristic: Recognition Rather Than Recall</span>
+                    <h3 class="title">Your Interests</h3>
+                    <p class="subtitle">Select your native language and conversational interests. This defines your tailored vocabulary sets.</p>
+
+                    <div class="form-group">
+                        <label>Native Language</label>
+                        <div class="chip-grid" id="lang-grid">
+                            <div class="chip selected">Urdu / Hindi</div>
+                            <div class="chip">Pashto</div>
+                            <div class="chip">Arabic</div>
+                            <div class="chip">Spanish</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Learning Domains</label>
+                        <div class="chip-grid" id="interest-grid">
+                            <div class="chip selected">Software Engineering</div>
+                            <div class="chip">Academic Research</div>
+                            <div class="chip">Daily Casual</div>
+                            <div class="chip">Job Interviews</div>
+                        </div>
+                    </div>
+
+                    <button id="btn-onboarding-next" class="btn" style="margin-top: auto;">
+                        Save Preferences & Continue
+                    </button>
+                </div>
+
+                <div id="screen-goals" class="screen">
+                    <button id="back-to-onboarding" class="back-nav">← Back</button>
+                    
+                    <span class="h-badge">Heuristic: Aesthetic & Minimalist Design</span>
+                    <h3 class="title">Choose Pace</h3>
+                    <p class="subtitle">Commit to an initial learning framework. You can switch this at any point without penalty.</p>
+
+                    <div class="goal-card selected" data-plan="Daily">
+                        <h4>Daily Learning Goal</h4>
+                        <p>Consistent, low-pressure focus. Perfect for busy students.</p>
+                        <span class="checkmark">✓</span>
+                    </div>
+
+                    <div class="goal-card" data-plan="Weekly">
+                        <h4>Weekly Learning Goal</h4>
+                        <p>Structured checkpoint targets with deeper performance breakdowns.</p>
+                        <span class="checkmark">✓</span>
+                    </div>
+
+                    <div class="goal-card" data-plan="Monthly">
+                        <h4>Monthly Learning Goal</h4>
+                        <p>Milestone targets intended for intensive accent modification tracks.</p>
+                        <span class="checkmark">✓</span>
+                    </div>
+
+                    <button id="btn-goals-next" class="btn" style="margin-top: auto;">
+                        Initialize AI Avatar →
+                    </button>
+                </div>
+
+                <div id="screen-avatar" class="screen">
+                    <button id="back-to-goals" class="back-nav">← Change Goal</button>
+                    
+                    <span class="h-badge">Heuristic: Visibility of System Status</span>
+                    <div id="avatar-module" class="avatar-container">
+                        <div class="avatar-pulse"></div>
+                        <div class="avatar-graphic">🤖</div>
+                        <div id="status-pill" class="avatar-status-pill">Ready to Chat</div>
+                        <div id="subtitle-text" class="subtitle-box">"Hi there! Tap the mic button and say: **'Artificial Intelligence'**"</div>
+                    </div>
+
+                    <div id="feedback-panel" class="feedback-panel">
+                        <span class="h-badge" style="background:#10B981">Heuristic: Error Diagnostics & Recovery</span>
+                        <h5>Pronunciation Analysis:</h5>
+                        <div class="word-correction" id="correction-output"></div>
+                    </div>
+
+                    <div class="controls-row">
+                        <button id="mic-control" class="mic-btn">🎙️</button>
+                        <div style="flex: 1;">
+                            <p id="mic-instruction" style="font-size: 13px; font-weight: 600; color: var(--text-main);">Tap Mic to Speak</p>
+                            <p style="font-size: 11px; color: var(--text-muted);">Target: Artificial Intelligence</p>
+                        </div>
+                        <button id="reset-avatar" class="btn reset-btn" title="Reset Interface">🔄</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="report-container">
+            <h2 style="font-size: 22px; margin-bottom: 15px; color: var(--text-main);">UX Architecture & Evaluation Report</h2>
+            
+            <div class="report-section">
+                <h3>1. Screen Purposes</h3>
+                <p><strong>Login Screen:</strong> Serves as the security gate entry point. It keeps interface components minimalist to ensure rapid system access while preventing input configuration errors before execution.</p>
+                <p><strong>Onboarding Screen:</strong> Extracts critical profile settings without forcing excessive user cognitive search by visually presenting contextual choices as explicit selectable objects.</p>
+                <p><strong>Goal Selection Screen:</strong> Formulates specific milestones by organizing available structural commitments into visually distinct, low-density cards.</p>
+                <p><strong>AI Avatar Screen:</strong> The immersive functional core where users access synchronous conversational AI speech evaluations via distinct multimodal state transformations.</p>
+            </div>
+
+            <div class="report-section">
+                <h3>2. Comprehensive User Flows</h3>
+                <p>The system forces a deliberate architecture: <strong>Authentication Layer</strong> $\rightarrow$ <strong>Contextual Onboarding Discovery</strong> $\rightarrow$ <strong>Goal Metric Setup</strong> $\rightarrow$ <strong>Active Real-Time Feedback Sandbox</strong>.</p>
+                <p>Backward pathways are universally supported across all structural states using explicitly clear step navigation paths, ensuring users are never locked into an accidental workflow.</p>
+            </div>
+
+            <div class="report-section">
+                <h3>3. Heuristic Implementation Matrix</h3>
+                <table class="heuristic-table">
+                    <thead>
+                        <tr>
+                            <th>Jakob Nielsen Heuristic</th>
+                            <th>Design Execution & Engineering Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Recognition Rather Than Recall</strong><br><small>(Mandatory)</small></td>
+                            <td>Implemented on the <strong>Onboarding Screen</strong>. Users select their native background and interests from a structured array of visible interactive pills instead of typing them into a text field. This eliminates the need for cognitive recall.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Error Prevention</strong><br><small>(Mandatory)</small></td>
+                            <td>Implemented on the <strong>Login Screen</strong>. The input values are processed synchronously via regex evaluation. If the format is invalid, descriptive error warning text triggers immediately, and the action trigger button stays disabled until the inputs match safety standards.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Visibility of System Status</strong><br><small>(Selected Option)</small></td>
+                            <td>Implemented on the <strong>AI Avatar Screen</strong>. The system provides clear feedback during speech processing through multiple dynamic UI changes: the status pill changes color, visual pulse animations match state changes, and live instructional prompts guide the user.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Aesthetic & Minimalist Design</strong><br><small>(Selected Option)</small></td>
+                            <td>Applied across all interfaces, specifically highlighted on the <strong>Goal Selection Screen</strong>. Signal-to-noise ratios are optimized by omitting filler graphics. Whitespace and high-contrast typography are leveraged to emphasize content.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-section">
+                <h3>4. Simulated Annotations Logs</h3>
+                <div class="annotation-log">
+                    <strong>[Annotation Node 01 - Login View]:</strong> Input listeners monitor string patterns directly. The "Secure Log In" button utilizes a disabled state condition to prevent form submissions containing incomplete or poorly formatted strings.
+                </div>
+                <div class="annotation-log" style="border-left-color: var(--primary);">
+                    <strong>[Annotation Node 02 - Onboarding View]:</strong> Target elements use explicit toggles. Selected items remain highlighted using a high-contrast primary color border so users can verify their selections at a single glance.
+                </div>
+                <div class="annotation-log" style="border-left-color: var(--warning);">
+                    <strong>[Annotation Node 03 - Session Simulation]:</strong> Micro-interactions during active listening use a warning color palette, giving the user immediate, unmistakable confirmation that their microphone is hot and actively capturing data.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
